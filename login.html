@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h2 id="mensaje">Iniciar Seccion</h2>
+
+            <input type="text" id="usuario" placeholder="Introduzca su usuario">
+            <br><br>
+            <input type="password" id="password" placeholder="Introduzca su contraseña">
+            <br><br>
+            <button id="btn">Enviar</button>
+        
+        <script>
+            let usuarios = [
+                {usuario:"Carlos", password: "1234"},
+                {usuario:"Jose", password: "jose123"},
+                {usuario:"David", password: "juan121"}
+            ];
+
+function login(){
+let mensaje = document.getElementById("mensaje");
+let usuarioInput = document.getElementById("usuario").value;
+let passwordInput = document.getElementById("password").value;
+
+mensaje.className = "";
+
+if(usuarioInput === "" || passwordInput === ""){
+mostrarMensaje(mensaje, "Complete los campos, no se pueden dejar vacios");
+mensaje.style.color = "orange";
+return;
+}
+
+let encontrado = false;
+
+for(let i = 0; i < usuarios.length; i++){
+if(
+    usuarios[i].usuario === usuarioInput &&
+    usuarios[i].password === passwordInput
+){
+       encontrado = true;
+       break;
+}
+
+}
+
+if(encontrado){
+    localStorage.setItem("usuario",
+    JSON.stringify(usuario));
+
+    mostrarMensaje(mensaje, "Acceso permitido");
+    mensaje.style.color = "ligthgreen";
+} else{
+    mostrarMensaje(mensaje, "Credenciales Incorrectas");
+    mensaje.style.color = "red";
+}
+
+}
+
+function mostrarMensaje(elemento, texto, clase){
+elemento.textContent = texto;
+elemento.classList.add(clase);
+}
+document.getElementById("btn").addEventListener("click", mostrarMensaje);
+
+
+</script>
+</section>    
+</main>
+</body>
+</html>

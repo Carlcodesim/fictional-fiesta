@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+
+<body style="background-color: rgb(93, 93, 255);">
+<header>
+   <h1 style="color: aqua; text-align: center; font-style: italic;">Landing Page</h1>
+    <style>
+        .ok {
+            color: greenyellow;
+        }
+
+        .error{
+            color: red;
+        }
+
+        .danger{
+            color: orange;
+        }
+    </style>
+</header>
+</head>
+<main>
+ <section class="ProyectoUno" style="background-color: rgb(71, 4, 29); border-radius: 5rem; padding: 20px; text-align: center;">
+    <h2 style="color: aliceblue;">Un saludo con tu nombre</h2>
+<h1 id="titulo" style="color: azure;">Hola saludame</h1>
+<input type="text" id="nombre" placeholder="Escribe tu nombre">
+<button id="btn" style="background-color: rgb(87, 231, 154);">Saludar</button>
+</section>
+
+<script>
+    let titulo = document.getElementById("titulo");
+    let Inputnombre = document.getElementById("nombre");
+    let boton = document.getElementById("btn");
+
+    //Evento para que hacer click cambie el contenido del texto
+    boton.addEventListener("click", function(){
+        let nombre = Inputnombre.value; 
+   
+        if(nombre === ""){
+            titulo.textContent = "Por favor escribe tu nombre";
+            titulo.style.color = "red";
+            alert("No puedes dejar el contenido vacio");
+        }
+
+        else{
+            titulo.textContent = "Bienvenido " + nombre;
+            titulo.style.color = "lightgreen"; 
+        }
+    })
+</script>
+
+<section class="ProyectoDos" style="background-color: rgb(38, 210, 115); border-radius: 5rem; padding: 20px; text-align: center;">
+      <style>
+        .ok {
+            color: greenyellow;
+        }
+
+        .error{
+            color: red;
+        }
+
+        .danger{
+            color: orange;
+        }
+    </style>
+
+    <h2 id="verificar">Verificacion de edad </h2>
+    <input type="number" id="edad" placeholder="Ingresa tu edad">
+    <button id="checking">Verificar</button>
+
+<script>
+function mostrarMensaje(){
+const mensaje = document.getElementById("verificar");
+const check = document.getElementById("checking");
+const inputEdad = document.getElementById("edad");
+
+let edad = Number(inputEdad.value);
+
+mensaje.className = ""; //Limpiar classes
+
+ if(inputEdad.value === ""){
+    mostrarEdad( mensaje, "Debes ingresar tu edad", danger);
+ }
+else if(edad <= 18){
+mostrarEdad(mensaje, "Error acceso denegado", error);
+}
+ else {
+   mostrarMensaje(mensaje, "Acceso permitido", ok);
+   edad.style.color = "green";
+ }
+}
+
+function mostrarEdad(elemento, clase, texto){
+    elemento.textContent = texto.addEventListener.add(clase);
+}
+document.getElementById("checking").addEventListener("click", mostrarMensaje);
+
+</script>
+</section>
+
+<section style="background-color: rgb(9, 39, 137); border-radius: 5rem; padding: 20px; text-align: center;" >
+<h2 id="login" style="color: cornsilk; ">Iniciar Sección </h2>
+
+<input type="text" id="usuario" placeholder="Usuario">
+<br><br>
+<input type="password" id="password" placeholder="Ingresa tu contraseña">
+<button id="enter">Entrar</button>
+
+<script>
+function login(){
+const mensaje = document.getElementById("login"); 
+const usuario = document.getElementById("usuario").value;
+const password = document.getElementById("password").value;
+
+usuario.className = "";
+
+if(usuario === "" || password === ""){
+presentarMensaje(mensaje, "Acceso denegado, introduzca su usuario y contraseña", "danger")
+
+}
+
+else if(usuario === "admin" && password === "1234"){
+    presentarMensaje(mensaje, "Acceso Permitido", "ok")
+}
+else{
+    presentarMensaje(mensaje, "Usuario o contraseña incorrectos", "error");
+    usuario.style.color = "red";
+}
+function presentarMensaje(elemento, texto, clase){
+elemento.textContent = texto;
+elemento.classList.add(clase);
+}
+}
+
+document.getElementById("enter").addEventListener("click", login);
+
+</script>
+</section>
+</main>
+</body>
+</html>
